@@ -1,3 +1,11 @@
+# NUHAS HSE360 — V9.1.0
+
+**V9.1 professional upgrade:** module-specific registers, LTIFR/TRIR/severity KPIs, 5×5 risk matrix with residual risk, checklist inspections with automatic actions, 5-Whys RCA, My Work inbox and Compliance Calendar. Run `supabase/v9.1.0-locations-permission.sql` after the V9.0 script. See `V9.1.0-CHANGELOG.md`.
+
+**Online Permit-to-Work.** Permits now move online through **Operations → Maintenance → Area In-charge (Operations Head) → HSE Engineer**, become **ACTIVE** after HSE safety approval, and close manually (with a closure checklist) or **automatically at "Valid until"**. Every step is enforced by the database (`ptw_transition`) and recorded in an append-only approval log. New **Live Permit Board** shows every permit in the chain, active work, expiries and SIMOPS overlaps in real time.
+
+Deploy: run `supabase/v9.0.0-ptw-approval-chain.sql`, then publish `app.js` and `styles.css`. Read `V9.0.0-CHANGELOG.md` and `V9.0.0-DEPLOYMENT-GUIDE.md` first.
+
 # NUHAS HSE360 — V8.11.0 Local Cumulative Candidate
 
 V8.11.0 builds on the preserved V8.10.9 cumulative candidate. It adds compact operational registers for observations, near misses, incidents, accidents/LTI and first aid; inline progress/closure/reopen controls; canonical linked action visibility; and a database trigger that records authenticated status history with server time. The V8.10.9 ZIP, Git bundle and source snapshot remain preserved outside this working tree. This V8.11.0 candidate has not been pushed, deployed or applied to a database. Read `V8.11.0-CHANGELOG.md`, `V8.11.0-LOCAL-QA-REPORT.md`, `V8.11.0-MODIFIED-FILES.md`, `V8.11.0-KNOWN-ISSUES.md`, `V8.11.0-DEPLOYMENT-GUIDE.md`, and `V8.11.0-ROLLBACK-GUIDE.md` before staging it. V8.10.9 notes are retained for the prior cumulative release.
