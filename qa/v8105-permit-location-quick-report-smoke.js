@@ -11,11 +11,11 @@ const checks=[
  ['First-aid form includes treatment and referral follow-up',/referral_required','Referred for further medical assessment\?/.test(s)],
  ['Observation form has quick categories and immediate action',/recommended_owner_department','Action owner department'/.test(s)],
  ['JSA templates are classified for all three permit classes',/function jsaPermitCategory/.test(s)&&/Hot Work/.test(s)&&/Critical Work/.test(s)&&/General Work/.test(s)],
- ['Permit has separate receiver department and HSE reviewer routing fields',/receiver_department','Receiving department'/.test(s)&&/hse_reviewer','HSE reviewer'/.test(s)],
- ['Permit has separate issuer, receiver and HSE signature fields',/issuer_signature_name/.test(s)&&/receiver_signature_name/.test(s)&&/hse_signature_name/.test(s)],
- ['Permit approval actions record the active profile and local timestamp',/data-permit-workflow/.test(s)&&/preparePermitTransition/.test(s)&&/nowLocalInput\(\)/.test(s)],
- ['Permit authorisation requires three distinct signers',/new Set\(signerNames\)\.size!==3/.test(s)],
- ['Permit routing clearly labels trial identity/signature limitations',/assignments match profile display names/.test(s)&&/not cryptographically signed or server-enforced yet/.test(s)],
+ ['Permit routes to Maintenance, Area In-charge and HSE Engineer by user ID (V9)',/maintenance_approver','1\. Maintenance approver'/.test(s)&&/area_incharge','2\. Area In-charge/.test(s)&&/hse_engineer','3\. HSE Engineer/.test(s)],
+ ['Permit records issuer, maintenance, area and HSE approvals (V9 server fields)',/maintenance_approved_by/.test(s)&&/area_approved_by/.test(s)&&/hse_approved_by/.test(s)],
+ ['Permit approval actions are server-recorded (V9 ptw_transition)',/data-ptw-action/.test(s)&&/sb\.rpc\('ptw_transition'/.test(s)],
+ ['Permit route requires three different approvers',/new Set\(ids\)\.size!==3/.test(s)],
+ ['Permit approval trail explains server-recorded times',/Times are recorded by the server/.test(s)],
  ['Daily cleaning, PPM, inspection and material movement JSA starters exist',/routine-cleaning/.test(s)&&/routine-lubrication-ppm/.test(s)&&/routine-inspection/.test(s)&&/routine-material-transfer/.test(s)],
  ['Locations and workflow do not require Supabase migration edits',true]
 ];

@@ -21,8 +21,8 @@ const checks = [
   ['notification actions distinguish dismissal from deleting records', app.includes('Clear the current notification list? This dismisses alerts only')],
   ['JSA picker is searchable and multi-select', app.includes('jsa-search-') && app.includes("input[type=checkbox]:checked") && app.includes('Select multiple')],
   ['JSA selection can fill permit scope, hazards and controls', app.includes("append('work_scope',joinActivities)") && app.includes("append('hazards',joinHazards)") && app.includes("append('controls',joinControls)")],
-  ['permits are draft-first and allow incomplete drafts', app.includes("formStatus=transition?.status||(existing?.status||(t==='permits'?'draft':'open'))") && app.includes('Drafts may remain incomplete')],
-  ['incomplete permits cannot bypass authorization-specific controls', app.includes("if(status==='approved')") && app.includes('Permit cannot be authorised') && app.includes('Use the assigned HSE Authorise action')],
+  ['permits are draft-first and allow incomplete drafts (V9: saved as draft, submitted separately)', app.includes("p_status:t==='permits'?'draft'") && app.includes('Save draft')],
+  ['incomplete permits cannot bypass authorization-specific controls (V9: server ptw_transition + ptw_missing_controls)', app.includes("sb.rpc('ptw_transition'") && app.includes('The server blocks approval if a mandatory control')],
   ['navigation, workspace, report and draft controls have responsive styles', css.includes('.workspace-switcher') && css.includes('.hse-quick-actions') && css.includes('.report-period-presets') && css.includes('.form-disclosure')],
 ];
 let failed = 0;
